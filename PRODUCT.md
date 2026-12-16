@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-作者：Condy。更新：2026-11-15。
+作者：Condy。更新：2026-12-16。
 
 ## Platform
 
@@ -20,6 +20,7 @@ Awaking 提供仿色与照片编辑。官网让人和搜索系统获得一致、
 
 - Awaking：借鉴参考图的色彩与影调，调整强度并继续精修；蒙版、画笔、图层、构图与本地保存。追光不等于任意重布光。
 - 用户于 2026-11-15 确认 Awaking 已完成 Duo 适配；普通 iPhone 和 Duo 外屏保持竖屏，Duo 展开后按空间呈现 Inspector 或扩展底部工作区。素材展示不代表整机验收。
+- Awaking 在官网展示 iPhone、iPhone Duo、iPad、Mac 四种设备。Mac 支持从访达导入、编辑和保存工程。Duo 使用 iPhone 下载入口。不同设备的界面示例不承诺跨端同步或所有功能相同。
 - Awaking App ID 为 6760924133。功能、版本和价格以实际发布版本及 Apple 购买页为准，不虚构评分、下载量、评测或性能。
 - 当前官网是 GitHub Pages 静态 HTML/CSS/JavaScript。保护原有入口、下载、语言、支持和法律路径；本轮只本地实现和验证，不推送、不发布。
 
