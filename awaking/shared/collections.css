@@ -1,0 +1,70 @@
+/*
+ * collections.css
+ * Awaking 官网
+ *
+ * Created by Condy on 2026/12/29.
+ */
+.collection-page { padding-bottom: clamp(48px,7vw,116px); }
+.collection-title { padding-block: clamp(35px,5vw,86px); }
+.collection-title .eyebrow { margin-bottom: 14px; color: var(--accent); font-size: 15px; }
+.collection-page h1, .collection-page h2 { font: 400 clamp(36px,5vw,84px)/1.18 var(--serif); text-wrap: balance; }
+.collection-page :is(h1,h2):lang(en) { font-family: var(--word); font-style: italic; }
+.collection-page h2 { font-size: clamp(25px,2.6vw,44px); }
+.collection-page p, .collection-page li { color: var(--muted); line-height: 1.8; text-wrap: pretty; max-width: 68ch; }
+.collection-title h1 + p, .collection-page article p { margin-top: 16px; }
+.collection-page a { color: var(--accent); }
+.collection-page a:hover { color: white; }
+.collection-page article > a, .next a, .explore a { display: inline-flex; align-items: center; min-height: 44px; }
+.collection-page section + section, .next, .explore { border-top: 1px solid var(--line); margin-top: clamp(40px,6vw,100px); padding-top: clamp(32px,4vw,68px); }
+.editorial-grid, .studies { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px 5%; }
+.editorial-grid { margin-top: 30px; }
+.editorial-grid img { width: 100%; aspect-ratio: 16/10; object-fit: cover; margin-bottom: 24px; }
+.editorial-grid article:nth-child(2) img { object-fit: contain; background: #14161a; }
+.lesson-list, .release-list { margin-top: 28px; }
+.lesson-list article, .release-list article { padding-block: 34px; border-top: 1px solid var(--line); display: grid; gap: 12px 5%; grid-template-columns: 34% 1fr; }
+.lesson-list ol { margin: 0; padding-left: 1.5em; }
+.lesson-list li + li { margin-top: 12px; }
+.lesson-list li::marker, time { color: var(--accent); }
+.lesson-list article > a, .release-list article p { grid-column: 2; margin-top: 0; }
+.release-list article { grid-template-columns: 18% 1fr; }
+.release-list time { font-variant-numeric: tabular-nums; padding-top: .5em; }
+.studies { grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 3%; }
+.studies img { width: 100%; margin-bottom: 24px; }
+.editorial-grid .credit { font-size: 14px; margin-bottom: 10px; color: var(--accent); }
+.exhibit summary, .next summary { cursor: pointer; padding-block: 14px; }
+.studies h2 { font-size: clamp(26px,2.3vw,40px); }
+.study-actions, .next div, .explore { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+.study-actions { margin-top: 16px; }
+.study-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+.study-actions a[download] { background: var(--paper); color: var(--night); padding: 8px 18px; border-radius: 30px; text-decoration: none; }
+.study-actions a[download]:hover { background: var(--accent); color: var(--night); }
+.exhibit { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px,6vw,98px); align-items: center; }
+.exhibit + .exhibit { padding-top: clamp(42px,6vw,96px); }
+.exhibit:nth-of-type(even) .exhibit-copy { order: -1; }
+.exhibit:nth-of-type(even) { grid-template-columns: 1fr 1.4fr; }
+.exhibit-copy p { margin-top: 16px; }
+.exhibit-copy .credit { font-size: 14px; color: var(--accent); }
+.exhibit .photo-comparison.is-interactive { width: 100%; max-width: var(--print-width,100%); margin-inline: auto; }
+.exhibit .comparison-tag { top: calc(50% + 28px); }
+.exhibit .comparison-grip { background: var(--night); }
+.exhibit .text-link { margin-top: 12px; }
+.reference-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
+.reference-links a { padding-block: 10px; }
+@media (max-width: 1080px) {
+  .masthead .switch { margin-left: auto; }
+  .masthead .download-link { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  .editorial-grid, .studies, .lesson-list article, .release-list article, .exhibit, .exhibit:nth-of-type(even) { grid-template-columns: minmax(0,1fr); }
+  .exhibit:nth-of-type(even) .exhibit-copy { order: initial; }
+  .lesson-list article > a, .release-list article p { grid-column: auto; }
+  .studies img { max-height: 66svh; object-fit: contain; background: var(--surface); }
+  .collection-page h1 { font-size: clamp(34px,8.5vw,54px); }
+  .lesson-list article, .release-list article { padding-block: 24px; }
+  .release-list { margin-top: 0; }
+  .collection-page p, .collection-page li { font-size: 15px; }
+}
+@media (max-width: 370px) {
+  .masthead .shell { gap: 8px; }
+  .masthead a.download-link { padding-inline: 10px; }
+}

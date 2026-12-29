@@ -1,0 +1,119 @@
+<!doctype html>
+<!--
+  index.html
+  Awaking 官网
+
+  Created by Condy on 2026/12/29.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color playground · Awaking</title>
+  <meta name="description" content="Start with Bryan’s misty road or choose your own photo. Editing happens in your browser. Your photos stay on this device.">
+  <meta name="apple-itunes-app" content="app-id=6760924133">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Color playground · Awaking">
+  <meta property="og:description" content="Start with Bryan’s misty road or choose your own photo. Editing happens in your browser. Your photos stay on this device.">
+  <meta property="og:url" content="https://awakingapp.com/awaking/en/playground/">
+  <meta property="og:image" content="https://awakingapp.com/awaking/assets/inspiration/fog-road/road.webp">
+  <link rel="canonical" href="https://awakingapp.com/awaking/en/playground/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://awakingapp.com/awaking/zh/playground/">
+  <link rel="alternate" hreflang="en" href="https://awakingapp.com/awaking/en/playground/">
+  <link rel="alternate" hreflang="x-default" href="https://awakingapp.com/awaking/en/playground/">
+  <link rel="icon" href="../../assets/app-icon-192.png">
+  <link rel="stylesheet" href="../../shared/brand.css">
+  <link rel="stylesheet" href="../../shared/collections.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="stylesheet" href="../../shared/playground.css">
+  <script defer src="../../shared/palette.js"></script>
+  <script defer src="../../shared/playground.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <div class="shell">
+      <a class="brand" href="../"><img src="../../assets/app-icon.webp" width="34" height="34" alt="">Awaking</a>
+      <nav class="desktop-nav">
+        <a href="../inspiration/">Inspiration</a>
+        <a href="../guides/">Academy</a>
+        <a href="../support.html">Support</a>
+      </nav>
+      <a class="switch" lang="zh-CN" href="../../zh/playground/">中文</a>
+      <a class="download-link" href="../#download">Download</a>
+    </div>
+  </header>
+  <main class="shell collection-page" id="main-content">
+    <div class="collection-title">
+      <h1>Color playground</h1>
+      <p>Start with Bryan’s misty road or choose your own photo. Editing happens in your browser. Your photos stay on this device.</p>
+    </div>
+    <noscript>Enable JavaScript to try color matching locally.</noscript>
+    <section class="lab" aria-label="Editing area">
+      <div class="canvas-area">
+        <div class="canvas-frame">
+          <canvas width="683" height="1024" aria-label="Edited preview"></canvas>
+        </div>
+        <div class="canvas-tools">
+          <label class="pick">Choose a photo<input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></label>
+          <label><input type="checkbox" id="before"> Show original</label>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </div>
+      <form autocomplete="off">
+        <fieldset>
+          <legend>Reference photos by Bryan</legend>
+          <div class="references">
+            <label><input type="radio" name="reference" value="sea" checked><img src="../../assets/studies/sea-small.webp" width="384" height="576" alt="">Sea</label>
+            <label><input type="radio" name="reference" value="avenue"><img src="../../assets/studies/avenue-small.webp" width="384" height="576" alt="">Trees</label>
+            <label><input type="radio" name="reference" value="street"><img src="../../assets/studies/street-small.webp" width="384" height="576" alt="">Street</label>
+            <label><input type="radio" name="reference" value="alpine"><img src="../../assets/studies/alpine-small.webp" width="384" height="576" alt="">Snow</label>
+            <label><input type="radio" name="reference" value="canyon"><img src="../../assets/studies/canyon-small.webp" width="384" height="576" alt="">Rock</label>
+            <label><input type="radio" name="reference" value="night"><img src="../../assets/studies/night-small.webp" width="384" height="574" alt="">Night</label>
+            <label class="pick custom"><input type="file" id="reference-file" accept="image/jpeg,image/png,image/webp"><span>＋</span>Custom</label>
+          </div>
+        </fieldset>
+        <div id="swatches" aria-label="Five colors from the reference"></div>
+        <div class="adjust"><label for="color">Color</label><output for="color">65</output>
+          <input type="range" id="color" min="0" max="100" value="65">
+        </div>
+        <div class="adjust"><label for="tone">Tone</label><output for="tone">35</output>
+          <input type="range" id="tone" min="0" max="100" value="35">
+        </div>
+        <div class="adjust"><label for="brightness">Brightness</label><output for="brightness">0</output>
+          <input type="range" id="brightness" min="-50" max="50" value="0">
+        </div>
+        <div class="adjust"><label for="saturation">Saturation</label><output for="saturation">0</output>
+          <input type="range" id="saturation" min="-100" max="100" value="0">
+        </div>
+        <div class="canvas-tools">
+          <button id="save" type="button" disabled>Save JPEG</button>
+          <button id="clear" type="button">Reset edits</button>
+        </div>
+        <p>JPEG, PNG or WebP. The longest edge is capped at 2048 px. Transparent areas export as white.</p>
+      </form>
+    </section>
+    <section class="next">
+      <h2>Keep editing in Awaking</h2>
+      <p>This browser preview borrows colors across brightness ranges. For light matching, skin protection or local masks, select your original and reference in the app.</p>
+      <div>
+        <a href="../resources/">Save practice photos ↗</a>
+        <a href="awaking-photo://event/light-and-color">Open Light &amp; Color Match on iPhone or iPad ↗</a>
+      </div>
+    </section>
+    <nav class="explore" aria-label="Explore">
+      <a href="../inspiration/">Inspiration ↗</a>
+      <a href="../guides/">Academy ↗</a>
+      <a href="../resources/">Free references ↗</a>
+      <a href="../gallery/">Gallery ↗</a>
+      <a href="../updates/">Release notes ↗</a>
+    </nav>
+  </main>
+  <footer class="end">
+    <div class="shell">
+      <a class="brand" href="../">Awaking</a>
+      <nav><a href="../support.html">Support</a><a href="../privacy-policy.html">Privacy</a><a href="../terms-of-service.html">Terms</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -13,15 +13,16 @@ const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..', 'awaking');
 const manifestPath = path.join(root, 'assets/site-v5/manifest.json');
 const locales = ['zh', 'en'];
-const pages = ['', 'privacy-policy.html', 'support.html', 'terms-of-service.html', 'guides/local-photo-adjustments/index.html', 'guides/reference-color-matching/index.html', 'stories/light-and-color/index.html', 'inspiration/index.html'];
+const pages = ['', 'privacy-policy.html', 'support.html', 'terms-of-service.html', 'guides/local-photo-adjustments/index.html', 'guides/reference-color-matching/index.html', 'stories/light-and-color/index.html', 'inspiration/index.html',
+  'guides/index.html', 'resources/index.html', 'updates/index.html', 'gallery/index.html', 'playground/index.html'];
 const htmlFiles = locales.flatMap(locale => pages.map(page => path.join(root, locale, page || 'index.html')));
 const read = file => fs.readFileSync(file, 'utf8');
 const attrs = (html, name) => [...html.matchAll(new RegExp(`${name}\\s*=\\s*["']([^"']+)["']`, 'gi'))].map(m => m[1]);
 const localURL = value => !/^(?:[a-z][a-z0-9+.-]*:|\/\/|data:|mailto:|tel:|javascript:)/i.test(value);
 const ids = html => new Set([...html.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi), ...html.matchAll(/\bname\s*=\s*["']([^"']+)["']/gi)].map(m => m[1]));
 
-test('两语言共 16 份正式 HTML 存在', () => {
-  assert.equal(htmlFiles.length, 16);
+test('两语言共 26 份正式 HTML 存在', () => {
+  assert.equal(htmlFiles.length, 26);
   for (const file of htmlFiles) assert.ok(fs.existsSync(file), file);
 });
 

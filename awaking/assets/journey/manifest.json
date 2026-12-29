@@ -1,0 +1,27 @@
+{
+  "photographer": "Bryan",
+  "author": "Condy",
+  "origin": "2026-12-27 · Awaking 1.3.2 (39) 模拟器，海湾街景与沙滩均使用日落参考，成片取自 App 整组仿色实际导出。",
+  "assets": {
+    "bay": {
+      "source_sha256": "7346e3bad43f20a167dd4aa00c927794273de76cce77f3fb9fd692bae74255cb",
+      "sha256": "5d50e4a75a20b0e86d9804cef351b4577e1440afeb6dcaf2c1fa9e650e8599fb"
+    },
+    "bay-result": {
+      "source_sha256": "2be146e754e5d24dc5da53749f42c07fcd8962095c8ff3df4291c19cb0429455",
+      "sha256": "5e76d8c20643e08e2b5f2d8d4c58f213d0872099825fb6d356ec77e72b1802ef"
+    },
+    "bridge": {
+      "source_sha256": "d7975118b1153d32524a2c9b813225558f28e0393f1af81834f7302060c43ab6",
+      "sha256": "468527b8ce67fe823df5351cbee43bb37d03538f07f527630ae649cfde3eb6f6"
+    },
+    "bridge-result": {
+      "source_sha256": "b542507233b3ba2d70a81f15792eba92929d7aa5653187622e457242f8f0c83c",
+      "sha256": "d7255295fafd4104fb972b176444546b9f49ee17447ffeadf86ef59697c324f2"
+    },
+    "sunset": {
+      "source_sha256": "ce67c021218e33414c28bd0ca810ceeae0d47d387845dfe9056dc61c87889945",
+      "sha256": "cc539ba6d3a6d4ce5c4eccf4da4d3d1f6340ba5b4f5d34136e03daaa80947e2f"
+    }
+  }
+}

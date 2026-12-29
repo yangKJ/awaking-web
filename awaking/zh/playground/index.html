@@ -1,0 +1,119 @@
+<!doctype html>
+<!--
+  index.html
+  Awaking 官网
+
+  Created by Condy on 2026/12/29.
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网页试色 · Awaking</title>
+  <meta name="description" content="从 Bryan 的雾中公路开始，或选一张自己的照片。照片只在浏览器里处理，不会上传。">
+  <meta name="apple-itunes-app" content="app-id=6760924133">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="网页试色 · Awaking">
+  <meta property="og:description" content="从 Bryan 的雾中公路开始，或选一张自己的照片。照片只在浏览器里处理，不会上传。">
+  <meta property="og:url" content="https://awakingapp.com/awaking/zh/playground/">
+  <meta property="og:image" content="https://awakingapp.com/awaking/assets/inspiration/fog-road/road.webp">
+  <link rel="canonical" href="https://awakingapp.com/awaking/zh/playground/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://awakingapp.com/awaking/zh/playground/">
+  <link rel="alternate" hreflang="en" href="https://awakingapp.com/awaking/en/playground/">
+  <link rel="alternate" hreflang="x-default" href="https://awakingapp.com/awaking/en/playground/">
+  <link rel="icon" href="../../assets/app-icon-192.png">
+  <link rel="stylesheet" href="../../shared/brand.css">
+  <link rel="stylesheet" href="../../shared/collections.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="stylesheet" href="../../shared/playground.css">
+  <script defer src="../../shared/palette.js"></script>
+  <script defer src="../../shared/playground.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="masthead">
+    <div class="shell">
+      <a class="brand" href="../"><img src="../../assets/app-icon.webp" width="34" height="34" alt="">Awaking</a>
+      <nav class="desktop-nav">
+        <a href="../inspiration/">灵感馆</a>
+        <a href="../guides/">创作学院</a>
+        <a href="../support.html">支持</a>
+      </nav>
+      <a class="switch" lang="en" href="../../en/playground/">EN</a>
+      <a class="download-link" href="../#download">下载 App</a>
+    </div>
+  </header>
+  <main class="shell collection-page" id="main-content">
+    <div class="collection-title">
+      <h1>网页试色</h1>
+      <p>从 Bryan 的雾中公路开始，或选一张自己的照片。照片只在浏览器里处理，不会上传。</p>
+    </div>
+    <noscript>请启用 JavaScript 进行本地试色。</noscript>
+    <section class="lab" aria-label="试色工作区">
+      <div class="canvas-area">
+        <div class="canvas-frame">
+          <canvas width="683" height="1024" aria-label="试色预览"></canvas>
+        </div>
+        <div class="canvas-tools">
+          <label class="pick">选择自己的照片<input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></label>
+          <label><input type="checkbox" id="before"> 查看原片</label>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </div>
+      <form autocomplete="off">
+        <fieldset>
+          <legend>参考配色 · 摄影 Bryan</legend>
+          <div class="references">
+            <label><input type="radio" name="reference" value="sea" checked><img src="../../assets/studies/sea-small.webp" width="384" height="576" alt="">海面</label>
+            <label><input type="radio" name="reference" value="avenue"><img src="../../assets/studies/avenue-small.webp" width="384" height="576" alt="">林荫</label>
+            <label><input type="radio" name="reference" value="street"><img src="../../assets/studies/street-small.webp" width="384" height="576" alt="">街景</label>
+            <label><input type="radio" name="reference" value="alpine"><img src="../../assets/studies/alpine-small.webp" width="384" height="576" alt="">雪峰</label>
+            <label><input type="radio" name="reference" value="canyon"><img src="../../assets/studies/canyon-small.webp" width="384" height="576" alt="">红岩</label>
+            <label><input type="radio" name="reference" value="night"><img src="../../assets/studies/night-small.webp" width="384" height="574" alt="">夜色</label>
+            <label class="pick custom"><input type="file" id="reference-file" accept="image/jpeg,image/png,image/webp"><span>＋</span>自选</label>
+          </div>
+        </fieldset>
+        <div id="swatches" aria-label="参考图的五种代表色"></div>
+        <div class="adjust"><label for="color">色彩</label><output for="color">65</output>
+          <input type="range" id="color" min="0" max="100" value="65">
+        </div>
+        <div class="adjust"><label for="tone">影调</label><output for="tone">35</output>
+          <input type="range" id="tone" min="0" max="100" value="35">
+        </div>
+        <div class="adjust"><label for="brightness">明暗</label><output for="brightness">0</output>
+          <input type="range" id="brightness" min="-50" max="50" value="0">
+        </div>
+        <div class="adjust"><label for="saturation">饱和度</label><output for="saturation">0</output>
+          <input type="range" id="saturation" min="-100" max="100" value="0">
+        </div>
+        <div class="canvas-tools">
+          <button id="save" type="button" disabled>导出 JPEG</button>
+          <button id="clear" type="button">重置调整</button>
+        </div>
+        <p>支持 JPEG、PNG、WebP。导出长边最多 2048 像素，透明区域填白。</p>
+      </form>
+    </section>
+    <section class="next">
+      <h2>继续在 Awaking 里创作</h2>
+      <p>网页按照片的亮度分布借用参考色。要分别匹配光线、保护肤色或用蒙版局部修改，请在 App 里选取原片与参考图。</p>
+      <div>
+        <a href="../resources/">保存练习参考图 ↗</a>
+        <a href="awaking-photo://event/light-and-color">在 iPhone 或 iPad 上打开追光仿色 ↗</a>
+      </div>
+    </section>
+    <nav class="explore" aria-label="继续探索">
+      <a href="../inspiration/">灵感馆 ↗</a>
+      <a href="../guides/">创作学院 ↗</a>
+      <a href="../resources/">免费参考图 ↗</a>
+      <a href="../gallery/">作品画廊 ↗</a>
+      <a href="../updates/">更新日志 ↗</a>
+    </nav>
+  </main>
+  <footer class="end">
+    <div class="shell">
+      <a class="brand" href="../">Awaking</a>
+      <nav><a href="../support.html">技术支持</a><a href="../privacy-policy.html">隐私政策</a><a href="../terms-of-service.html">用户协议</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

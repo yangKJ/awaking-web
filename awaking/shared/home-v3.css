@@ -127,6 +127,9 @@
 .specs .arrow { margin-left: auto; width: .72em; }
 .specs p { margin-top: 1.2em; max-width: 29ch; color: var(--muted); text-wrap: pretty; }
 .guides { padding-block: 5vw; }
+.explore-site { display: flex; gap: 2px clamp(20px, 4vw, 62px); flex-wrap: wrap; margin-top: 36px; border-top: 1px solid var(--line); padding-top: 20px; }
+.explore-site a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); }
+.home .explore-site a:hover { text-decoration: underline; }
 .lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; margin-top: 3vw; }
 .lessons a { display: flex; align-items: center; gap: 5%; border-top: 1px solid var(--line); padding-block: 3.5vw 1vw; }
 .lessons h3 { font-size: clamp(20px, 1.88vw, 32px); }

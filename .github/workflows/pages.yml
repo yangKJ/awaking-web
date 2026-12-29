@@ -32,7 +32,7 @@ jobs:
           mkdir site
           cp index.html 404.html robots.txt sitemap.xml legacy.css support.html privacy-policy.html terms-of-service.html site/
           rsync -a --include='*/' --include='*.html' --include='*.css' --include='*.js' \
-            --include='*.webp' --include='*.png' --include='*.woff2' --include='*.xml' \
+            --include='/assets/studies/Bryan-*.jpg' --include='*.webp' --include='*.png' --include='*.woff2' --include='*.xml' \
             --include='*-OFL.txt' --include='LICENSE' --exclude='*' awaking/ site/awaking/
       - uses: actions/upload-pages-artifact@v3
         with:

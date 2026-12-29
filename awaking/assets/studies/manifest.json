@@ -1,0 +1,56 @@
+{
+  "author": "Condy",
+  "photographer": "Bryan",
+  "created": "2026-12-29",
+  "rights": "用户已确认商业展示及带 Bryan 署名的练习尺寸下载授权。下载版在原片外增加署名，预览版用于网页试色。",
+  "files": {
+    "sea": {
+      "source": "color_reference_bryan_25",
+      "width": 683,
+      "height": 1068,
+      "source_sha256": "5c12d30df4ffc064785626ee3a50154c8aa7ef95d850072cee72a96756afa390",
+      "sha256": "52c1c039f591cd29b300ae54d978bd2e2495e95fec59419888fd356dde017277",
+      "preview_sha256": "9a7d50652248243b70fd577c3644673041cbcb736e14dffa26eb558b85d8cab6"
+    },
+    "avenue": {
+      "source": "color_reference_bryan_22",
+      "width": 683,
+      "height": 1068,
+      "source_sha256": "fcff37406be388384c28521c28ebd2fcf990df70729a55c20d02c14039e7151b",
+      "sha256": "f7c7d5cb193fc5f508ec9cc76a95fc5b4a67b9a9431d5a7a5fbc564a5c950d2b",
+      "preview_sha256": "a422b2e0e1f1fe4ee95af89fa39dea4f06f537e808c9ffd2bbb5533bcb518685"
+    },
+    "street": {
+      "source": "color_reference_bryan_23",
+      "width": 683,
+      "height": 1068,
+      "source_sha256": "3dffd41f49bbfa9e6e82f3b68c631340b673386a5e3e307a5a135a6872a12cb0",
+      "sha256": "95ad11a9c33b76f24f4bd92a3ac24afa53c76cd364e481e493203696c3ddb95a",
+      "preview_sha256": "ec03ca23b81544d2cbf217636ff5e0c0c15426d1cb3e293414b9096745df33eb"
+    },
+    "alpine": {
+      "source": "color_reference_bryan_08",
+      "width": 683,
+      "height": 1068,
+      "source_sha256": "6ea16e3a73056a0fa16659d91a346c97f3ba2cc72d4a10411d39f3f72cef35fd",
+      "sha256": "7707c3544b905b17ddc9b62218cc3e35f5bf2cb9b4d1e4ecb70290cdd56455e1",
+      "preview_sha256": "14b14375fc6ecc08545dc73ff03aa914a611adf417518c7a279306386b9ee163"
+    },
+    "canyon": {
+      "source": "color_reference_bryan_20",
+      "width": 683,
+      "height": 1068,
+      "source_sha256": "113055e9b21fb10a6dddb8de103262294e41538382f82b157d841f7a4abd487e",
+      "sha256": "cf11b336e1d05b1bbac910ca58c36f29ea380d6bc471c013a46116d67c528859",
+      "preview_sha256": "d9c985fee7816befd336bf0a4eaf907a78b1f922731632f39e0adbbc62669a23"
+    },
+    "night": {
+      "source": "color_reference_bryan_19",
+      "width": 686,
+      "height": 1068,
+      "source_sha256": "9c8e18e11d733f8943a10a7b333061553eb2916ab9c594a1992e54f3ca674a67",
+      "sha256": "40aed9b9310b759f3ad4b03d82969e5b80a2accaaf074509afec265fc51de328",
+      "preview_sha256": "5ece6fab67e039082c08ed4d77354e6f03baf0206d06dd62e249c52bc12e74d6"
+    }
+  }
+}

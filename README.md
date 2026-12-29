@@ -48,6 +48,12 @@ Awaking 是面向 iPhone、iPhone Duo、iPad 和 Mac 的照片编辑器。借鉴
 
 [素材清单](awaking/assets/inspiration/manifest.json)记录了授权来源、输入与结果校验值、引擎版本和渲染步骤。页面按需读取预先渲染的 WebP。扩展选项时须备齐完整组合，复核视觉差异、两个语言页与素材测试。
 
+## 学院、画廊与网页试色
+
+双语页面共用 `awaking/shared/collections.css`。创作学院位于 `guides/`，公开版本日志位于 `updates/`，日期按 App Store 版本发布时间换算为北京时间。作品画廊 `gallery/` 展示实际编辑结果。雾中公路的三条参考链接分别对应 App 内置的海面、林荫道和街景。支持参考直达的 iPhone 和 iPad 版本会预选一张图片。老版本使用追光仿色工作区入口手动选图。
+
+`resources/` 仅提供[练习图清单](awaking/assets/studies/manifest.json)内的六张 Bryan 摄影作品练习版下载。JPEG 的照片区域长边为 1024 像素，底部另附摄影署名，作者也写入文件元数据。网页试色使用无文字的缩略图。`playground/?ref=sea` 等链接使用本站参考图。用户选取的照片只在页面内解码；切换语言或离开页面会清除当前编辑。网页按五段亮度分布进行轻量配色，导出长边最多 2048 像素的 JPEG。使用下方本地 HTTP 服务预览，确保浏览器允许读取同源画布。
+
 ## 本地维护
 
 - `awaking/zh/` 和 `awaking/en/` 各自维护首页、指南、支持、隐私和协议。语言切换应落到同一内容的译版。
@@ -73,7 +79,7 @@ git diff --check
 
 自定义域名已绑定本仓库，强制 HTTPS。旧仓库继续独立托管历史地址，日常开发只需检出本仓库。
 
-[发布流程](.github/workflows/pages.yml)在 `master` 更新或手动运行时先执行测试，再打包公开页面、素材和许可。首次启用前，在 [Pages 设置](https://github.com/yangKJ/awaking-web/settings/pages)将发布源从分支切到 **GitHub Actions**。分支根目录发布会公开测试和验收资料。域名由 Pages 设置管理。
+[发布流程](.github/workflows/pages.yml)在 `master` 更新或手动运行时先执行测试，再打包公开页面、素材和许可。[Pages 设置](https://github.com/yangKJ/awaking-web/settings/pages)已使用 **GitHub Actions** 作为发布源。域名由 Pages 设置管理。
 
 发布后核对中英文首页及显式 `index.html`、支持、隐私、协议、1.0 正文和站点地图。访问不存在的路径应返回 HTTP 404 和双语返回链接。核对 `/design-qa.md` 与 `/tests/awaking-site.test.cjs` 返回 404。回退时从最近一次成功的版本重新部署。
 
