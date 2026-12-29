@@ -1,0 +1,48 @@
+{
+  "author": "Condy",
+  "date": "2026-12-29",
+  "engine": "ImageEngine ae5a7e97859114b7ca166bad38fac8eec6856411",
+  "harbeth": "9450e81e32c0dd2867fc11661fb339e635281c73",
+  "scope": "网站授权素材见 ../site-v4/manifest.json。使用该目录的 WebP 作为输入。原片与四个参考按顺序对应 source、pool、facade、flags、flowers。",
+  "process": "ReferenceMatchAnalyzer.prepare 默认语义分析，analyze 使用独立色彩和影调参考。可选窗边花束作为独立追光参考。使用各方案自动建议参数，先 C7ReferenceLightMatch，再 C7ReferenceColorMatch.resolvingTone(after:)。关闭追光时仅执行颜色滤镜。HarbethIO 输出 1024 × 768，cwebp -q 92 -m 6。官网展示共享引擎离线渲染结果。",
+  "inputs": {
+    "source": {
+      "file": "match-original.webp",
+      "sha256": "520185735cd9653fcf7ace67d643c03b36975e86f7ba085cecacfd21646309d3"
+    },
+    "pool": {
+      "file": "match-reference.webp",
+      "sha256": "87f8d0ac5b36b054def7f95faecf4992c29b66bd17ff96739c9997336ebb4818"
+    },
+    "facade": {
+      "file": "inspiration-color-architecture.webp",
+      "sha256": "ea151c53316834ce226c940fbfbcb08cfeb71de76c41173f4faca72f9df0abf7"
+    },
+    "flags": {
+      "file": "inspiration-summer-flags.webp",
+      "sha256": "1ef6091a50ee5cf0e93366a3226cad99c650b962654da5e4a65d5ac681f2d28d"
+    },
+    "flowers": {
+      "file": "inspiration-window-flowers.webp",
+      "sha256": "5305fa80b7267953d6256d4ab0b7a15fc72d113a8b1fb5a3bd27ec893159d2ce"
+    }
+  },
+  "results": {
+    "pool-pool-off.webp": "81f993028e80802a7c8e04be67920719d41fd737f1a911c01f4a4f80d29230e6",
+    "pool-pool-flowers.webp": "2c2de0d840ef4a0e8427f73ff313e4134173b75a07b1f18be1f22c8a75a691df",
+    "pool-flowers-off.webp": "8d2c9fa307514573ea563375347e17cc659a39ff053e12ff96aeb41d89bf854d",
+    "pool-flowers-flowers.webp": "4fffe3c2ca3372fbcd5d8203633fa696f76bdb653ff24ebb1442b4195d5c4ddb",
+    "facade-pool-off.webp": "c7c48660321d85189abc16de7dc1e0d14d623364c38d7d3430ff07593d53307e",
+    "facade-pool-flowers.webp": "d74f8495ea1aafde2c16a3af047af2977242c1d60d8fb25510374bd3a9603716",
+    "facade-flowers-off.webp": "c7ce5e21dc5bdd01cedc66117d65af3a794dfc944b59ce8066f2f43bd561eaa4",
+    "facade-flowers-flowers.webp": "b06ec60d89c0be74f58be9d3d36e9693d92bc385b64b536b55583c57213ccb53",
+    "flags-pool-off.webp": "dd3d0aba98a9ba6c30e4a8f38a2da951467a1defe9926c262e12ffa328435545",
+    "flags-pool-flowers.webp": "722b08dd646464b47b4fcb65f615b5d02051d70c04d8bee120c6c824371f26d0",
+    "flags-flowers-off.webp": "88dd822a51589f7d84f5e05376bcdde5bc952faaa3fc9e10ac51620eebb82789",
+    "flags-flowers-flowers.webp": "92572a967d7391716d58c22b19d783ebc614481d1730468baff15bf9baa59d5b",
+    "flowers-pool-off.webp": "7ecc4332ce60373edf464a57769b7d519341f2ad7b45093f833e5f8eac5d6331",
+    "flowers-pool-flowers.webp": "aec132e730af54d728f0a89670d03612d571aa997bb97fc15fbffe49541c0187",
+    "flowers-flowers-off.webp": "d648a0196a5d060a167f89ba9052f32cecce94e8d0f3e22646984cc73a73ba0c",
+    "flowers-flowers-flowers.webp": "1fa82e9338b65ac86b6b4caee75e4eae5d6e410e97660d38b5b92ecf3bd72b77"
+  }
+}

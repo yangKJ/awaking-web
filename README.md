@@ -40,6 +40,14 @@ Awaking 是面向 iPhone、iPhone Duo、iPad 和 Mac 的照片编辑器。借鉴
 
 根入口按浏览器语言进入 Awaking，页面内可切换中英文。旧版 App 里的根级地址继续提供 Awaking 1.0 的历史资料和现行页面入口。[1.0 技术支持](support.html) · [1.0 隐私政策](privacy-policy.html) · [1.0 用户协议](terms-of-service.html)
 
+## 灵感馆
+
+[中文灵感馆](awaking/zh/inspiration/) · [English](awaking/en/inspiration/)
+
+同一张海岸原片可切换四种配色、两种影调与两种追光状态。分享链接的 `look` 参数由颜色、影调和光线依次组成，例如 `facade-pool-flowers`。语言切换保留组合。打开 App 会进入追光仿色工作区，照片由用户在设备上选择。
+
+[素材清单](awaking/assets/inspiration/manifest.json)记录了授权来源、输入与结果校验值、引擎版本和渲染步骤。页面按需读取预先渲染的 WebP。扩展选项时须备齐完整组合，复核视觉差异、两个语言页与素材测试。
+
 ## 本地维护
 
 - `awaking/zh/` 和 `awaking/en/` 各自维护首页、指南、支持、隐私和协议。语言切换应落到同一内容的译版。

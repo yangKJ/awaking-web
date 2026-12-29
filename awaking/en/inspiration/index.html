@@ -1,0 +1,163 @@
+<!doctype html>
+<!--
+  index.html
+  Awaking 官网
+
+  Created by Condy on 2026/12/29.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspiration · Try Light &amp; Color Match · Awaking</title>
+  <meta name="description" content="Try four palettes on the same beach photograph. Choose a tone and a lighting reference, then drag to compare each result with the original.">
+  <meta name="apple-itunes-app" content="app-id=6760924133">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Inspiration · Try Light &amp; Color Match · Awaking">
+  <meta property="og:description" content="Try four palettes on the same beach photograph. Choose a tone and a lighting reference, then drag to compare each result with the original.">
+  <meta property="og:url" content="https://awakingapp.com/awaking/en/inspiration/">
+  <meta property="og:image" content="https://awakingapp.com/awaking/assets/inspiration/pool-pool-off.webp">
+  <link rel="canonical" href="https://awakingapp.com/awaking/en/inspiration/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://awakingapp.com/awaking/zh/inspiration/">
+  <link rel="alternate" hreflang="en" href="https://awakingapp.com/awaking/en/inspiration/">
+  <link rel="alternate" hreflang="x-default" href="https://awakingapp.com/awaking/en/inspiration/">
+  <link rel="icon" href="../../assets/app-icon-192.png">
+  <link rel="stylesheet" href="../../shared/brand.css">
+  <link rel="stylesheet" href="../../shared/guide-illustrations.css">
+  <link rel="stylesheet" href="../../shared/inspiration.css">
+  <script defer src="../../shared/home-v2.js?v=20261216"></script>
+  <script defer src="../../shared/inspiration.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#studio">Skip to comparison</a>
+  <header class="masthead">
+    <div class="shell">
+      <a class="brand" href="../"><img src="../../assets/app-icon.webp" width="34" height="34" alt="">Awaking</a>
+      <nav class="desktop-nav">
+        <a href="#gallery">Reference photos</a>
+        <a href="../guides/reference-color-matching/">Color matching guide</a>
+        <a href="../support.html">Support</a>
+      </nav>
+      <a class="switch" lang="zh-CN" href="../../zh/inspiration/">中文</a>
+      <a class="download-link" href="../#download">Download</a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Inspiration</p>
+        <h1>One coast, four palettes.</h1>
+      </div>
+      <a class="text-link" href="#gallery">Explore the references ↓</a>
+    </div>
+    <section id="studio" aria-label="Color matching studio">
+      <div class="stage">
+        <div class="photo-comparison" data-photo-comparison>
+          <figure class="comparison-original"><img src="../../assets/site-v4/match-original.webp" alt="The original beach and parasols before color matching" width="1024" height="768" fetchpriority="high" decoding="async" /><figcaption>Original</figcaption></figure>
+          <figure class="comparison-result"><img src="../../assets/inspiration/pool-pool-off.webp" alt="Beach with the pool palette" width="1024" height="768" fetchpriority="high" decoding="async" /><figcaption>Matched</figcaption></figure>
+          <div class="comparison-divider" aria-hidden="true" hidden></div>
+          <div class="comparison-controls" hidden>
+            <label class="sr-only" for="comparison-range">Compare the original and matched photo</label>
+            <input class="comparison-range" id="comparison-range" type="range" min="0" max="100" value="62" aria-describedby="comparison-hint" />
+            <span class="comparison-handle" aria-hidden="true"><span class="comparison-grip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="m8 8-4 4 4 4m8-8 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span></span>
+            <span class="comparison-tag comparison-tag-after" data-comparison-after aria-hidden="true">After</span>
+            <span class="comparison-tag comparison-tag-before" data-comparison-before aria-hidden="true">Before</span>
+            <output class="sr-only" id="comparison-value" for="comparison-range" aria-hidden="true">62%</output>
+            <p class="sr-only" id="comparison-hint">Drag the handle left or right, or use the arrow keys to adjust the comparison.</p>
+          </div>
+        </div>
+        <p class="caption">Drag to compare · Rendered offline with the Awaking engine</p>
+      </div>
+      <form hidden autocomplete="off">
+        <fieldset class="palettes">
+          <legend>Color</legend>
+          <div>
+            <label><input type="radio" name="color" value="pool" checked><img src="../../assets/site-v4/match-reference.webp" alt=""><span>Pool</span></label>
+            <label><input type="radio" name="color" value="facade"><img src="../../assets/site-v4/responsive/inspiration-color-architecture-576.webp" alt=""><span>Marquee</span></label>
+            <label><input type="radio" name="color" value="flags"><img src="../../assets/site-v4/responsive/inspiration-summer-flags-576.webp" alt=""><span>Flags</span></label>
+            <label><input type="radio" name="color" value="flowers"><img src="../../assets/site-v4/responsive/inspiration-window-flowers-576.webp" alt=""><span>Flowers</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Tone</legend>
+          <div>
+            <label><input type="radio" name="tone" value="pool" checked><span>Pool · Bright</span></label>
+            <label><input type="radio" name="tone" value="flowers"><span>Flowers · Deep</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Light</legend>
+          <div>
+            <label><input type="radio" name="light" value="off" checked><span>Off</span></label>
+            <label><input type="radio" name="light" value="flowers"><span>Window light</span></label>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button type="button" id="copy">Copy look link</button>
+          <button type="reset">Reset</button>
+        </div>
+        <p role="status" data-unavailable="Showing the original. The matched photo could not load." data-loading="Loading…" data-failure="Could not load this look. Previous selection restored." data-copied="Link copied" data-manual="Copy the link below"></p>
+        <button type="button" id="retry" hidden>Retry loading the match</button>
+        <input class="manual" readonly hidden aria-label="Look link">
+      </form>
+      <noscript><a href="../guides/reference-color-matching/">See the full pool color study ↗</a></noscript>
+    </section>
+    <section id="gallery">
+      <h2>Where the colors come from</h2>
+      <div class="collection">
+        <article>
+          <a class="print" href="../../assets/site-v4/match-reference.webp">
+            <img loading="lazy" src="../../assets/site-v4/match-reference.webp" alt="A cream facade reflected in a turquoise pool">
+            <span aria-hidden="true" style="--palette: #165b58 0% 20%, #4f9394 20% 40%, #a3c2c4 40% 60%, #cdb7ae 60% 80%, #e1dcdf 80% 100%"></span>
+          </a>
+          <h3>Poolside teal</h3>
+          <p>Cool water meets a warm, cream wall. Watch how much warmth stays in the white parasols when you borrow the teal.</p>
+          <button type="button" data-color="pool" hidden>Try the pool palette ↑</button>
+        </article>
+        <article>
+          <a class="print" href="../../assets/site-v4/inspiration-color-architecture.webp">
+            <img loading="lazy" src="../../assets/site-v4/responsive/inspiration-color-architecture-576.webp" alt="An orange marquee against the evening blue">
+            <span aria-hidden="true" style="--palette: #4b2b25 0% 20%, #a23923 20% 40%, #eb5b33 40% 60%, #ffd7a6 60% 80%, #487a9c 80% 100%"></span>
+          </a>
+          <h3>Marquee orange</h3>
+          <p>The orange sign warms the sand and makes the distant sea feel cooler. Try it when you want the foreground to draw the eye.</p>
+          <button type="button" data-color="facade" hidden>Try the marquee palette ↑</button>
+        </article>
+        <article>
+          <a class="print" href="../../assets/site-v4/inspiration-summer-flags.webp">
+            <img loading="lazy" src="../../assets/site-v4/responsive/inspiration-summer-flags-576.webp" alt="Blue and striped pennants against clear sky">
+            <span aria-hidden="true" style="--palette: #1f5177 0% 20%, #3687b8 20% 40%, #86c6e4 40% 60%, #ebe0cf 60% 80%, #b34227 80% 100%"></span>
+          </a>
+          <h3>High noon blue</h3>
+          <p>A dash of red punctuates a broad blue sky. Bring that blue to the water and watch the outlines of the boat and parasols.</p>
+          <button type="button" data-color="flags" hidden>Try the flags palette ↑</button>
+        </article>
+        <article>
+          <a class="print" href="../../assets/site-v4/inspiration-window-flowers.webp">
+            <img loading="lazy" src="../../assets/site-v4/responsive/inspiration-window-flowers-576.webp" alt="Pink flowers emerging from the shadows of a window">
+            <span aria-hidden="true" style="--palette: #242528 0% 20%, #52613c 20% 40%, #978976 40% 60%, #dc92b4 60% 80%, #f7e1c7 80% 100%"></span>
+          </a>
+          <h3>Window light</h3>
+          <p>Dark window edges frame translucent petals. Choose the flowers for tone, then switch on window light and compare the shadows under the parasols.</p>
+          <button type="button" data-color="flowers" hidden>Try the flower palette ↑</button>
+        </article>
+      </div>
+    </section>
+    <section class="next">
+      <h2>Try your own photograph</h2>
+      <p>Choose your photo and references in the app. Your photos stay on your device.</p>
+      <div>
+        <a href="awaking-photo://event/light-and-color">Open Light &amp; Color Match on iPhone or iPad ↗</a>
+        <a href="../guides/reference-color-matching/">Read the guide ↗</a>
+        <a href="../#download">Download Awaking ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="end">
+    <div class="shell">
+      <a class="brand" href="../">Awaking</a>
+      <nav><a href="../support.html">Support</a><a href="../privacy-policy.html">Privacy</a><a href="../terms-of-service.html">Terms</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
