@@ -25,6 +25,26 @@ test('两语言共 14 份正式 HTML 存在', () => {
   for (const file of htmlFiles) assert.ok(fs.existsSync(file), file);
 });
 
+test('官网域名、商店链接和旧版 App 入口在同一发布根目录下可用', () => {
+  const site = path.dirname(root);
+  assert.equal(read(path.join(site, 'CNAME')).trim(), 'awakingapp.com');
+  assert.match(read(path.join(site, 'sitemap.xml')), /<loc>https:\/\/awakingapp\.com\/awaking\/sitemap\.xml<\/loc>/);
+  assert.match(read(path.join(site, 'index.html')), /\.\/awaking\/zh\//);
+  assert.ok(fs.existsSync(path.join(site, 'legacy.css')));
+  for (const page of ['privacy-policy.html', 'support.html', 'terms-of-service.html']) {
+    const archive = read(path.join(site, page));
+    assert.match(archive, /Applies to Awaking 1\.0/);
+    assert.doesNotMatch(archive, /http-equiv="refresh"|location\.replace/i);
+    assert.ok(read(path.join(root, page)).includes('./zh/' + page));
+  }
+  for (const locale of locales) {
+    for (const page of ['index.html', 'privacy-policy.html', 'support.html', 'terms-of-service.html']) {
+      const url = 'https://awakingapp.com/awaking/' + locale + '/' + (page === 'index.html' ? '' : page);
+      assert.ok(read(path.join(root, locale, page)).includes('rel="canonical" href="' + url + '"'), url);
+    }
+  }
+});
+
 test('光色专题保留两种语言、直达编辑和未安装时的下载入口', () => {
   for (const locale of locales) {
     const story = 'stories/light-and-color/';
