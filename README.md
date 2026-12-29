@@ -63,9 +63,10 @@ git diff --check
 
 官网独立仓库为 [yangKJ/awaking-web](https://github.com/yangKJ/awaking-web)。迁移基于原站 `aa067df`，按 Awaking 的文件范围保留 31 条历史提交。筛选历史后部分提交 ID 已变化。新仓库保留 `/awaking/` 这一层目录，App 和 App Store Connect 中已有的 `https://awakingapp.com/awaking/` 链接可以继续使用。
 
-1. 维护者首次推送 `master` 后，在[新仓库 Pages 设置](https://github.com/yangKJ/awaking-web/settings/pages)选择 **Deploy from a branch → master → / (root)**。先检查部署记录和默认站点 `https://yangkj.github.io/awaking-web/awaking/en/index.html`。
-2. 切换前核对账号已验证域名、原站仍可回退，以及同域的其他在用路径已有承接方式。保持旧仓库的 Pages 发布开启，保留历史 App 依赖的 `github.io` 路径。
-3. 在[旧仓库 Pages 设置](https://github.com/yangKJ/awaking-legal/settings/pages)移除自定义域名，随即在新仓库绑定 `awakingapp.com`。核对 GitHub 自动生成的 `CNAME` 变更，证书就绪后启用 **Enforce HTTPS**。已有 DNS 继续指向 GitHub Pages。
-4. 逐项检查两种语言的首页（目录和显式 `index.html`）、支持、隐私、协议、根目录 1.0 正文及旧域名入口。核对实际页面内容和资源加载。若关键地址异常，在新仓库解除域名并重新绑定原站，回读 HTTPS 与历史链接。
+自定义域名已绑定本仓库，强制 HTTPS。旧仓库继续独立托管历史地址，日常开发只需检出本仓库。
 
-仅提交 `CNAME` 文件无法切换仓库的域名归属。详见 [GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+[发布流程](.github/workflows/pages.yml)在 `master` 更新或手动运行时先执行测试，再打包公开页面、素材和许可。首次启用前，在 [Pages 设置](https://github.com/yangKJ/awaking-web/settings/pages)将发布源从分支切到 **GitHub Actions**。分支根目录发布会公开测试和验收资料。域名由 Pages 设置管理。
+
+发布后核对中英文首页及显式 `index.html`、支持、隐私、协议、1.0 正文和站点地图。访问不存在的路径应返回 HTTP 404 和双语返回链接。核对 `/design-qa.md` 与 `/tests/awaking-site.test.cjs` 返回 404。回退时从最近一次成功的版本重新部署。
+
+双语光色专题在上海时间 2027 年 1 月 9 日 06:00 收起首期商店活动链接。专题、App 直达和下载入口长期保留。新活动需核对实际截止时间、商店链接与 App 接受的路由。

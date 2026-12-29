@@ -138,6 +138,9 @@
 .download::before { content: ''; background: linear-gradient(90deg,#050508ae,#0b090a44 65%), linear-gradient(#07080a63,transparent 40%,#07080ac0), url(../assets/site-v2/work-architecture.webp) center 46% / cover; }
 .download .shell { display: flex; flex-direction: column; align-items: start; min-height: clamp(650px, 52vw, 930px); }
 .download h2 { margin-top: auto; }
+.download-info { margin-top: 20px; font-size: 15px; line-height: 1.9; text-wrap: pretty; }
+.download-info a { white-space: nowrap; text-decoration: underline; }
+.download-info a:hover { color: var(--accent); }
 .download h2 + p { margin: 25px 0 16px; }
 .store-links { justify-content: start; gap: 12px; flex-wrap: wrap; }
 .store-links a { background: var(--white); color: var(--night); font-size: 16px; padding: 12px 20px; border-radius: 40px; transition: transform .25s; }

@@ -1,0 +1,51 @@
+# pages.yml
+# Awaking 官网
+#
+# Created by Condy on 2026/12/29.
+
+name: 发布 Awaking 官网
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 检查双语站点并组装公开文件
+        run: |
+          node --test tests/*.test.cjs
+          mkdir site
+          cp index.html 404.html robots.txt sitemap.xml legacy.css support.html privacy-policy.html terms-of-service.html site/
+          rsync -a --include='*/' --include='*.html' --include='*.css' --include='*.js' \
+            --include='*.webp' --include='*.png' --include='*.woff2' --include='*.xml' \
+            --include='*-OFL.txt' --include='LICENSE' --exclude='*' awaking/ site/awaking/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
