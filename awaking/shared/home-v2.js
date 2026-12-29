@@ -29,12 +29,13 @@
     });
   });
 
-  const comparison = document.querySelector('[data-photo-comparison]');
-  const range = document.getElementById('comparison-range');
-  const value = document.getElementById('comparison-value');
-
-  // 没有脚本时并排显示；增强后的透明原生控件让分界线支持触控与键盘。
-  if (comparison && range && value) {
+  // 每张对比图独立增强，脚本不可用时仍能并排阅读原片和成片。
+  document.querySelectorAll('[data-photo-comparison]').forEach(comparison => {
+    const range = comparison.querySelector('input[type="range"]');
+    const value = comparison.querySelector('output');
+    const divider = comparison.querySelector('.comparison-divider');
+    const controls = comparison.querySelector('.comparison-controls');
+    if (!range || !value || !divider || !controls) return;
     const afterTag = comparison.querySelector('[data-comparison-after]');
     const beforeTag = comparison.querySelector('[data-comparison-before]');
     const updateComparison = () => {
@@ -52,9 +53,9 @@
     window.addEventListener('resize', updateComparison);
     updateComparison();
     comparison.classList.add('is-interactive');
-    comparison.querySelector('.comparison-divider').hidden = false;
-    document.querySelector('.comparison-controls').hidden = false;
-  }
+    divider.hidden = false;
+    controls.hidden = false;
+  });
 
   if (mobileMenu) {
     mobileMenu.querySelectorAll('a').forEach((link) => {

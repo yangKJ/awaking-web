@@ -6,6 +6,7 @@
  */
 .intro, .actions, .next div { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
 .intro { align-items: end; padding-block: clamp(30px, 4vw, 70px); }
+.jump-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .eyebrow { font-size: 15px; color: var(--accent); margin-bottom: 10px; }
 h1, h2, h3 { font: 400 clamp(36px, 5.2vw, 86px)/1.15 var(--serif); text-wrap: balance; }
 :lang(en):is(h1,h2,h3) { font-family: var(--word); font-style: italic; }
@@ -38,7 +39,7 @@ fieldset:not(.palettes) input:checked + span { background: var(--white); color: 
 #copy:disabled { opacity: .65; cursor: wait; }
 button:hover, .print:hover + h3 { text-decoration: underline; text-underline-offset: .25em; }
 .manual { width: 100%; padding: 10px; }
-#gallery, .next { margin-top: clamp(50px, 7vw, 110px); padding-top: clamp(30px, 4vw, 70px); border-top: 1px solid var(--line); }
+#gallery, #fog-road, .next { margin-top: clamp(50px, 7vw, 110px); padding-top: clamp(30px, 4vw, 70px); border-top: 1px solid var(--line); }
 .collection { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3%; }
 .collection article:nth-child(even) { margin-top: 3vw; }
 .print { display: block; }
@@ -46,6 +47,24 @@ button:hover, .print:hover + h3 { text-decoration: underline; text-underline-off
 .print span { display: block; height: 12px; background: linear-gradient(90deg, var(--palette)); }
 .collection p, .next p { color: var(--muted); line-height: 1.8; text-wrap: pretty; }
 .collection button { margin-top: 10px; }
+#fog-road {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+  grid-template-areas: "proof intro" "proof recipe";
+  gap: 28px 7%;
+}
+.road-intro { grid-area: intro; align-self: end; }
+.road-intro p:last-child { max-width: 50ch; margin-top: 20px; color: var(--muted); line-height: 1.8; }
+.road-proof { grid-area: proof; align-self: center; }
+.road-proof .photo-comparison.is-interactive { max-width: 510px; margin-inline: auto; }
+.road-proof .caption { text-align: center; }
+.road-recipe { grid-area: recipe; }
+.road-recipe h3 { margin: 0 0 18px; font: 500 17px/1.5 Archivo, sans-serif; }
+.road-sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.5vw, 24px); }
+.road-sources img { width: 100%; }
+.road-sources figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 5px; padding-top: 10px; font-size: 15px; }
+.road-sources span { color: var(--accent); font-variant-numeric: tabular-nums; }
+.road-recipe a { color: var(--accent); margin-top: 16px; }
 .next { padding-bottom: clamp(40px, 6vw, 100px); }
 .next p { margin-block: 16px; }
 .next div { justify-content: start; }
@@ -64,6 +83,9 @@ button:hover, .print:hover + h3 { text-decoration: underline; text-underline-off
 }
 @media (max-width: 840px) {
   #studio { grid-template-columns: 1fr; gap: 22px; }
+  #fog-road { grid-template-columns: 1fr; grid-template-areas: "intro" "proof" "recipe"; }
+  .road-intro p:last-child { max-width: none; }
+  .road-sources figcaption { font-size: 14px; }
   .palettes img { aspect-ratio: 1.5; }
   .intro { padding-block: 26px 14px; }
   .intro .text-link { min-height: 36px; }

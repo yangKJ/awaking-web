@@ -10,11 +10,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>灵感馆 · 试试追光仿色 · Awaking</title>
-  <meta name="description" content="用泳池、建筑、彩旗和窗边花束为同一片海配色。切换影调和追光参考，拖动分界线看看原片与仿色结果。">
+  <meta name="description" content="用泳池、建筑、彩旗和窗边花束为同一片海配色。再看 Bryan 的雾中公路如何组合三张参考照片，拖动对比原片与成片。">
   <meta name="apple-itunes-app" content="app-id=6760924133">
   <meta property="og:type" content="website">
   <meta property="og:title" content="灵感馆 · 试试追光仿色 · Awaking">
-  <meta property="og:description" content="用泳池、建筑、彩旗和窗边花束为同一片海配色。切换影调和追光参考，拖动分界线看看原片与仿色结果。">
+  <meta property="og:description" content="用泳池、建筑、彩旗和窗边花束为同一片海配色。再看 Bryan 的雾中公路如何组合三张参考照片，拖动对比原片与成片。">
   <meta property="og:url" content="https://awakingapp.com/awaking/zh/inspiration/">
   <meta property="og:image" content="https://awakingapp.com/awaking/assets/inspiration/pool-pool-off.webp">
   <link rel="canonical" href="https://awakingapp.com/awaking/zh/inspiration/">
@@ -24,8 +24,8 @@
   <link rel="icon" href="../../assets/app-icon-192.png">
   <link rel="stylesheet" href="../../shared/brand.css">
   <link rel="stylesheet" href="../../shared/guide-illustrations.css">
-  <link rel="stylesheet" href="../../shared/inspiration.css">
-  <script defer src="../../shared/home-v2.js?v=20261216"></script>
+  <link rel="stylesheet" href="../../shared/inspiration.css?v=20261229-road">
+  <script defer src="../../shared/home-v2.js?v=20261229-road"></script>
   <script defer src="../../shared/inspiration.js"></script>
 </head>
 <body>
@@ -48,7 +48,10 @@
         <p class="eyebrow">灵感馆</p>
         <h1>一片海，四种配色。</h1>
       </div>
-      <a class="text-link" href="#gallery">看四张参考照片 ↓</a>
+      <div class="jump-links">
+        <a class="text-link" href="#gallery">看四张参考照片 ↓</a>
+        <a class="text-link" href="#fog-road">雾中公路 ↓</a>
+      </div>
     </div>
     <section id="studio" aria-label="仿色体验">
       <div class="stage">
@@ -141,6 +144,54 @@
           <p>窗框的深色衬着透亮的花瓣。把它选作影调参考，再试一次追光，比较伞下阴影的变化。</p>
           <button type="button" data-color="flowers" hidden>试试花束配色 ↑</button>
         </article>
+      </div>
+    </section>
+    <section id="fog-road" aria-labelledby="road-title">
+      <div class="road-intro">
+        <p class="eyebrow">摄影 · Bryan</p>
+        <h2 id="road-title">雾中公路</h2>
+        <p>从海面借一点青色，用林荫道压低暗部，再添一束穿过枝叶的光。拖动分界线，看看路面和山间的雾。</p>
+      </div>
+      <div class="road-proof">
+        <div class="photo-comparison" data-photo-comparison>
+          <figure class="comparison-original">
+            <img src="../../assets/inspiration/fog-road/road.webp" loading="lazy" width="683" height="1024" alt="薄雾笼罩山谷，两排棕榈树沿公路伸向远处">
+            <figcaption>原片</figcaption>
+          </figure>
+          <figure class="comparison-result">
+            <img src="../../assets/inspiration/fog-road/finish.webp" loading="lazy" width="683" height="1024" alt="仿色后路面转为青灰，山雾里的暖色变淡">
+            <figcaption>成片</figcaption>
+          </figure>
+          <div class="comparison-divider" aria-hidden="true" hidden></div>
+          <div class="comparison-controls" hidden>
+            <label class="sr-only" for="road-comparison-range">雾中公路原片与成片对比</label>
+            <input class="comparison-range" id="road-comparison-range" type="range" min="0" max="100" value="50" aria-describedby="road-comparison-hint" />
+            <span class="comparison-handle" aria-hidden="true"><span class="comparison-grip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="m8 8-4 4 4 4m8-8 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span></span>
+            <span class="comparison-tag comparison-tag-after" data-comparison-after aria-hidden="true">成片</span>
+            <span class="comparison-tag comparison-tag-before" data-comparison-before aria-hidden="true">原片</span>
+            <output class="sr-only" id="road-comparison-value" for="road-comparison-range" aria-hidden="true">50%</output>
+            <p class="sr-only" id="road-comparison-hint">左右拖动图片中的手柄，或用方向键调整对比位置。</p>
+          </div>
+        </div>
+        <p class="caption">原片与 Awaking 实际导出</p>
+      </div>
+      <div class="road-recipe">
+        <h3>三张参考照片</h3>
+        <div class="road-sources">
+          <figure>
+            <img loading="lazy" width="384" height="576" src="../../assets/inspiration/fog-road/sea.webp" alt="浅青色海水与沙滩上的棕榈树">
+            <figcaption>颜色 <span>86%</span></figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" width="384" height="576" src="../../assets/inspiration/fog-road/avenue.webp" alt="树冠相接的林荫道">
+            <figcaption>影调 <span>29%</span></figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" width="384" height="576" src="../../assets/inspiration/fog-road/street.webp" alt="阳光穿过金黄色树冠照亮街道">
+            <figcaption>追光 <span>29%</span></figcaption>
+          </figure>
+        </div>
+        <a class="text-link" href="../stories/light-and-color/">了解怎样分别选择参考图 ↗</a>
       </div>
     </section>
     <section class="next">

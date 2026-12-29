@@ -1,0 +1,36 @@
+{
+  "author": "Condy",
+  "photographer": "Bryan",
+  "rights": "已确认可用于官网商业展示，保留摄影署名。",
+  "source": "雾中公路，2026-12-27。Awaking 1.3.2 (39) 模拟器实际导出，沿用原始构图与颜色，转码为 WebP。三张参考图等比缩至 384 像素宽。",
+  "assets": {
+    "road.webp": {
+      "role": "原片",
+      "source_sha256": "52a6fe314a59714e8f3b6547ffc3a712cc526fcd7cb12d18a54d24247058e17e",
+      "sha256": "5c29e64511c1ae8d41d3ebc551e838703b3a4ee0319d2e0cc91cf124544c9027"
+    },
+    "finish.webp": {
+      "role": "App 导出",
+      "source_sha256": "bcf1d11338cf3301b68e3dc0f3ef00ce81f4b21028069fcf9e468c488273c37e",
+      "sha256": "1f31d2f3b924372d4a0ef0b31c197cbdaac5024bb27b3f13d3c2eeb661a49395"
+    },
+    "sea.webp": {
+      "role": "颜色",
+      "source_sha256": "5c12d30df4ffc064785626ee3a50154c8aa7ef95d850072cee72a96756afa390",
+      "sha256": "e25a0eaccbf82904ac3d541dd18d0adf8d8aca9a8a25229ff7294e883d6d0315",
+      "percent": 86
+    },
+    "avenue.webp": {
+      "role": "影调",
+      "source_sha256": "fcff37406be388384c28521c28ebd2fcf990df70729a55c20d02c14039e7151b",
+      "sha256": "3322902c1d62aa43073c5d1dd5929495deb61ff3c8e206a1abf9741b01344a9f",
+      "percent": 29
+    },
+    "street.webp": {
+      "role": "追光",
+      "source_sha256": "3dffd41f49bbfa9e6e82f3b68c631340b673386a5e3e307a5a135a6872a12cb0",
+      "sha256": "b94da0679772a5e210f56f9ce1043603269725189e7e88363089c67f143ebf6d",
+      "percent": 29
+    }
+  }
+}

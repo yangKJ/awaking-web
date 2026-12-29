@@ -17,6 +17,24 @@ const source = path.join(assets, 'site-v4');
 const readJSON = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
+test('雾中公路的双语署名、参考顺序和强度与 App 导出记录一致', () => {
+  const folder = path.join(inspiration, 'fog-road');
+  const { assets, photographer } = readJSON(path.join(folder, 'manifest.json'));
+  assert.equal(photographer, 'Bryan');
+  for (const [file, asset] of Object.entries(assets)) {
+    assert.equal(hash(path.join(folder, file)), asset.sha256, file);
+  }
+  for (const lang of ['zh', 'en']) {
+    const html = fs.readFileSync(path.join(__dirname, '../awaking', lang, 'inspiration/index.html'), 'utf8');
+    const section = html.match(/<section id="fog-road"[\s\S]*?<\/section>/)[0];
+    assert.ok(section.includes(photographer));
+    const images = [...section.matchAll(/fog-road\/([\w-]+\.webp)/g)].map(match => match[1]);
+    assert.deepEqual(images, ['road.webp', 'finish.webp', 'sea.webp', 'avenue.webp', 'street.webp']);
+    const amounts = [...section.matchAll(/<span>(\d+)%<\/span>/g)].map(match => Number(match[1]));
+    assert.deepEqual(amounts, images.slice(2).map(file => assets[file].percent));
+  }
+});
+
 test('五张输入与站点素材清单及文件哈希一致', () => {
   const manifest = readJSON(path.join(inspiration, 'manifest.json'));
   const originals = readJSON(path.join(source, 'manifest.json')).assets;

@@ -29,20 +29,29 @@ function fixture() {
     });
     return { tabs, querySelectorAll: () => tabs };
   });
-  const divider = { hidden: true };
-  const controls = { hidden: true };
-  const afterTag = { hidden: false };
-  const beforeTag = { hidden: false };
+  const comparisons = [0, 1].map(() => {
+    const divider = { hidden: true };
+    const controls = { hidden: true };
+    const afterTag = { hidden: false };
+    const beforeTag = { hidden: false };
+    const range = { value: '50', addEventListener(name, handler) { this[name] = handler; } };
+    const output = { textContent: '' };
+    const comparison = {
+      amount: null, enhanced: false, width: 900,
+      style: { setProperty(name, value) { comparison.amount = value; } },
+      classList: { add(name) { comparison.enhanced = name === 'is-interactive'; } },
+      getBoundingClientRect: () => ({ width: comparison.width }),
+      querySelector: selector => ({
+        'input[type="range"]': range, output, '.comparison-divider': divider, '.comparison-controls': controls,
+        '[data-comparison-after]': afterTag, '[data-comparison-before]': beforeTag,
+      })[selector],
+      range, output, divider, controls, afterTag, beforeTag,
+    };
+    return comparison;
+  });
+  const [comparison] = comparisons;
+  const { range, output, divider, controls, afterTag, beforeTag } = comparison;
   const windowHandlers = {};
-  const comparison = {
-    amount: null, enhanced: false, width: 900,
-    style: { setProperty(name, value) { comparison.amount = value; } },
-    classList: { add(name) { comparison.enhanced = name === 'is-interactive'; } },
-    getBoundingClientRect: () => ({ width: comparison.width }),
-    querySelector: (selector) => ({ '.comparison-divider': divider, '[data-comparison-after]': afterTag, '[data-comparison-before]': beforeTag })[selector],
-  };
-  const range = { value: '50', addEventListener(name, handler) { this[name] = handler; } };
-  const output = { textContent: '' };
   const summary = { focused: false, focus() { this.focused = true; } };
   const links = [0, 1].map(() => ({ addEventListener(name, handler) { this[name] = handler; } }));
   const menu = {
@@ -52,12 +61,15 @@ function fixture() {
     addEventListener(name, handler) { this[name] = handler; },
   };
   const document = {
-    querySelectorAll: () => groups,
-    querySelector: (selector) => ({ '.mobile-nav': menu, '[data-photo-comparison]': comparison, '.comparison-controls': controls })[selector],
+    querySelectorAll: selector => selector === '[data-photo-comparison]' ? comparisons : groups,
+    querySelector: selector => ({ '.mobile-nav': menu })[selector],
     getElementById: (id) => ({ 'comparison-range': range, 'comparison-value': output })[id] || panels.get(id),
   };
-  vm.runInNewContext(source, { document, window: { addEventListener: (name, handler) => { windowHandlers[name] = handler; } } });
-  return { groups, panels, comparison, range, output, divider, controls, menu, links, summary, afterTag, beforeTag, windowHandlers };
+  vm.runInNewContext(source, { document, window: { addEventListener: (name, handler) => {
+    const previous = windowHandlers[name];
+    windowHandlers[name] = () => { if (previous) previous(); handler(); };
+  } } });
+  return { groups, panels, comparisons, comparison, range, output, divider, controls, menu, links, summary, afterTag, beforeTag, windowHandlers };
 }
 
 test('编辑过程与设备标签独立保留选择', () => {
@@ -103,6 +115,25 @@ test('对比滑杆覆盖原片、半幅、完整成片三个边界', () => {
     assert.equal(f.comparison.amount, `${amount}%`);
     assert.equal(f.output.textContent, `${amount}%`);
   }
+});
+
+test('两个对比滑杆各自更新画面、读数与边缘标签', () => {
+  const [first, second] = fixture().comparisons;
+  assert.equal(second.enhanced, true);
+  assert.equal(second.controls.hidden, false);
+  assert.equal(second.divider.hidden, false);
+  second.range.value = '0';
+  second.range.input();
+  assert.equal(second.amount, '0%');
+  assert.equal(second.output.textContent, '0%');
+  assert.equal(second.afterTag.hidden, true);
+  assert.equal(first.amount, '50%');
+  assert.equal(first.output.textContent, '50%');
+  first.range.value = '100';
+  first.range.input();
+  assert.equal(first.beforeTag.hidden, true);
+  assert.equal(second.amount, '0%');
+  assert.equal(second.beforeTag.hidden, false);
 });
 
 test('边缘收起放不下的 Before／After 标签，缩放窗口后重新判断', () => {

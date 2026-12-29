@@ -10,11 +10,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inspiration · Try Light &amp; Color Match · Awaking</title>
-  <meta name="description" content="Try four palettes on the same beach photograph. Choose a tone and a lighting reference, then drag to compare each result with the original.">
+  <meta name="description" content="Try four palettes on the same beach photograph. Explore Bryan’s misty road with three references and compare the original with the Awaking export.">
   <meta name="apple-itunes-app" content="app-id=6760924133">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Inspiration · Try Light &amp; Color Match · Awaking">
-  <meta property="og:description" content="Try four palettes on the same beach photograph. Choose a tone and a lighting reference, then drag to compare each result with the original.">
+  <meta property="og:description" content="Try four palettes on the same beach photograph. Explore Bryan’s misty road with three references and compare the original with the Awaking export.">
   <meta property="og:url" content="https://awakingapp.com/awaking/en/inspiration/">
   <meta property="og:image" content="https://awakingapp.com/awaking/assets/inspiration/pool-pool-off.webp">
   <link rel="canonical" href="https://awakingapp.com/awaking/en/inspiration/">
@@ -24,8 +24,8 @@
   <link rel="icon" href="../../assets/app-icon-192.png">
   <link rel="stylesheet" href="../../shared/brand.css">
   <link rel="stylesheet" href="../../shared/guide-illustrations.css">
-  <link rel="stylesheet" href="../../shared/inspiration.css">
-  <script defer src="../../shared/home-v2.js?v=20261216"></script>
+  <link rel="stylesheet" href="../../shared/inspiration.css?v=20261229-road">
+  <script defer src="../../shared/home-v2.js?v=20261229-road"></script>
   <script defer src="../../shared/inspiration.js"></script>
 </head>
 <body>
@@ -48,7 +48,10 @@
         <p class="eyebrow">Inspiration</p>
         <h1>One coast, four palettes.</h1>
       </div>
-      <a class="text-link" href="#gallery">Explore the references ↓</a>
+      <div class="jump-links">
+        <a class="text-link" href="#gallery">Explore the references ↓</a>
+        <a class="text-link" href="#fog-road">A road in the mist ↓</a>
+      </div>
     </div>
     <section id="studio" aria-label="Color matching studio">
       <div class="stage">
@@ -141,6 +144,54 @@
           <p>Dark window edges frame translucent petals. Choose the flowers for tone, then switch on window light and compare the shadows under the parasols.</p>
           <button type="button" data-color="flowers" hidden>Try the flower palette ↑</button>
         </article>
+      </div>
+    </section>
+    <section id="fog-road" aria-labelledby="road-title">
+      <div class="road-intro">
+        <p class="eyebrow">Photography by Bryan</p>
+        <h2 id="road-title">A road in the mist</h2>
+        <p>Borrow a hint of teal from the sea, deepen the shadows with a tree-lined path, then add light filtered through leaves. Drag across the road and watch the mist in the hills.</p>
+      </div>
+      <div class="road-proof">
+        <div class="photo-comparison" data-photo-comparison>
+          <figure class="comparison-original">
+            <img src="../../assets/inspiration/fog-road/road.webp" loading="lazy" width="683" height="1024" alt="A road lined with palms leads into a misty valley">
+            <figcaption>Original</figcaption>
+          </figure>
+          <figure class="comparison-result">
+            <img src="../../assets/inspiration/fog-road/finish.webp" loading="lazy" width="683" height="1024" alt="The matched road turns blue-grey and the warm haze softens">
+            <figcaption>After</figcaption>
+          </figure>
+          <div class="comparison-divider" aria-hidden="true" hidden></div>
+          <div class="comparison-controls" hidden>
+            <label class="sr-only" for="road-comparison-range">Compare the original road with the final edit</label>
+            <input class="comparison-range" id="road-comparison-range" type="range" min="0" max="100" value="50" aria-describedby="road-comparison-hint" />
+            <span class="comparison-handle" aria-hidden="true"><span class="comparison-grip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="m8 8-4 4 4 4m8-8 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span></span>
+            <span class="comparison-tag comparison-tag-after" data-comparison-after aria-hidden="true">After</span>
+            <span class="comparison-tag comparison-tag-before" data-comparison-before aria-hidden="true">Before</span>
+            <output class="sr-only" id="road-comparison-value" for="road-comparison-range" aria-hidden="true">50%</output>
+            <p class="sr-only" id="road-comparison-hint">Drag the handle left or right, or use the arrow keys to adjust the comparison.</p>
+          </div>
+        </div>
+        <p class="caption">Original and export from Awaking</p>
+      </div>
+      <div class="road-recipe">
+        <h3>Three reference photos</h3>
+        <div class="road-sources">
+          <figure>
+            <img loading="lazy" width="384" height="576" src="../../assets/inspiration/fog-road/sea.webp" alt="Palm trees above pale turquoise water">
+            <figcaption>Color <span>86%</span></figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" width="384" height="576" src="../../assets/inspiration/fog-road/avenue.webp" alt="A path shaded by arching trees">
+            <figcaption>Tone <span>29%</span></figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" width="384" height="576" src="../../assets/inspiration/fog-road/street.webp" alt="Sunlight through golden leaves on a street">
+            <figcaption>Light <span>29%</span></figcaption>
+          </figure>
+        </div>
+        <a class="text-link" href="../stories/light-and-color/">Learn how to mix references ↗</a>
       </div>
     </section>
     <section class="next">
